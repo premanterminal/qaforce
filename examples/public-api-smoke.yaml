@@ -1,0 +1,19 @@
+# Runs against a public test API, no setup needed: qaforce api run examples/public-api-smoke.yaml
+type: api
+name: Public API smoke test
+base_url: https://jsonplaceholder.typicode.com
+
+tests:
+  - name: List posts
+    request: {path: /posts}
+    expect:
+      status: 200
+      json_schema: {type: array, minItems: 1}
+
+  - name: Create a post, then read it
+    request:
+      method: POST
+      path: /posts
+      body: {title: hello, body: from qaforce, userId: 1}
+    expect: {status: 201, json: {title: hello}}
+    save: {new_id: json:id}

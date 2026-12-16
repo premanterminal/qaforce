@@ -1,0 +1,11 @@
+{"info":{"name":"Shop API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+ "variable":[{"key":"baseUrl","value":"https://api.shop.test"}],
+ "item":[
+  {"name":"Users","item":[
+    {"name":"List users","request":{"method":"GET","header":[{"key":"Accept","value":"application/json"}],
+      "url":{"raw":"{{baseUrl}}/users?page=2","host":["{{baseUrl}}"],"path":["users"],"query":[{"key":"page","value":"2"}]}}},
+    {"name":"Create user","event":[{"listen":"test","script":{"exec":["pm.test('x')"]}}],
+     "request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],
+      "body":{"mode":"raw","raw":"{\"name\":\"ana\"}"},"url":"{{baseUrl}}/users",
+      "auth":{"type":"bearer","bearer":[{"key":"token","value":"{{token}}"}]}}}]},
+  {"name":"Upload","request":{"method":"POST","body":{"mode":"formdata","formdata":[]},"url":"{{baseUrl}}/upload"}}]}

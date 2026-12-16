@@ -1,0 +1,9 @@
+type: collection.insomnia.rest/5.0
+name: Notes
+collection:
+  - name: Notes folder
+    children:
+      - {name: List notes, method: GET, url: "{{ _.base_url }}/notes"}
+environments:
+  name: Base
+  data: {base_url: "https://notes.test"}

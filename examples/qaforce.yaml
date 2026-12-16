@@ -1,0 +1,17 @@
+# Example project config with three environments.
+# Secrets for each environment go in qaforce.local.yaml (gitignored), for example:
+#   environments:
+#     production:
+#       variables: {token: "..."}
+project: demo-shop
+environment: dev
+environments:
+  dev:
+    variables: {host: "https://dev.shop.example.com"}
+  staging:
+    variables: {host: "https://staging.shop.example.com"}
+  production:
+    variables: {host: "https://shop.example.com"}
+report: [html, excel]
+evidence: failed
+notify_on: failed

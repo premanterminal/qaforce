@@ -1,0 +1,24 @@
+# A web flow with a form, a check after the click, and a screenshot.
+type: web
+name: Sign in
+base_url: "{{host}}"
+
+tests:
+  - name: A user can sign in
+    steps:
+      - open: /login
+      - expect_visible: "#email"
+      - fill: {selector: "#email", value: "ana@example.com"}
+      - fill: {selector: "#password", value: "{{env.ANA_PASSWORD}}"}
+      - click: "text=Sign in"
+      - expect_url: /dashboard
+      - expect_text: Welcome back
+      - screenshot: dashboard
+
+  - name: A wrong password shows an error
+    steps:
+      - open: /login
+      - fill: {selector: "#email", value: "ana@example.com"}
+      - fill: {selector: "#password", value: "wrong"}
+      - click: "text=Sign in"
+      - expect_text: Invalid email or password

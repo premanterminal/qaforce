@@ -1,0 +1,5 @@
+include LICENSE NOTICE README.md README.id.md CHANGELOG.md
+recursive-include docs *.md *.svg *.png
+recursive-include examples *.yaml
+recursive-include tests *.py *.json *.yaml
+recursive-include tools *.py

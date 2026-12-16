@@ -1,0 +1,44 @@
+# A full API flow: log in, use the token, create and read an order.
+type: api
+name: Login and orders
+base_url: "{{host}}/api"
+
+tests:
+  - name: Log in
+    request:
+      method: POST
+      path: /login
+      body: {email: "ana@example.com", password: "{{env.ANA_PASSWORD}}"}
+    expect:
+      status: 200
+      max_time_ms: 2000
+      json_schema:
+        type: object
+        required: [data]
+    save:
+      token: json:data.token
+      user_id: data.user.id
+
+  - name: Create an order
+    request:
+      method: POST
+      path: /orders
+      headers: {Authorization: "Bearer {{token}}"}
+      body: {user_id: "{{user_id}}", item: "book", quantity: 2}
+    expect:
+      status: 201
+      json: {item: book, quantity: 2}
+    save:
+      order_id: json:id
+
+  - name: Read the order back
+    request:
+      path: /orders/{{order_id}}
+      headers: {Authorization: "Bearer {{token}}"}
+    expect:
+      status: 200
+      json: {item: book}
+
+  - name: Orders need a token
+    request: {path: /orders}
+    expect: {status: [401, 403]}

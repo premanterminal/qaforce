@@ -1,0 +1,9 @@
+{"_type":"export","__export_format":4,"resources":[
+ {"_id":"wrk_1","_type":"workspace","name":"Billing"},
+ {"_id":"fld_1","_type":"request_group","parentId":"wrk_1","name":"Invoices"},
+ {"_id":"env_1","_type":"environment","parentId":"wrk_1","data":{"base_url":"https://bill.test","token":"abc"}},
+ {"_id":"req_1","_type":"request","parentId":"fld_1","name":"List invoices","method":"GET","url":"{{ _.base_url }}/invoices",
+  "headers":[{"name":"X-Trace","value":"1"},{"name":"Off","value":"x","disabled":true}],
+  "authentication":{"type":"bearer","token":"{{ _.token }}"}},
+ {"_id":"req_2","_type":"request","parentId":"fld_1","name":"Create invoice","method":"POST","url":"{{ _.base_url }}/invoices",
+  "body":{"mimeType":"application/json","text":"{\"amount\": 10}"}}]}

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qaforce"
+version = "1.0.0"
+description = "UI and API test automation from JSON or YAML files, built on Playwright. Free, offline, deterministic."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "premanterminal" }]
+keywords = ["testing", "qa", "api-testing", "web-testing", "playwright", "automation", "yaml", "ci"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "playwright>=1.40",
+    "PyYAML>=6.0",
+    "jsonschema>=4.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+keychain = ["keyring>=24"]
+
+[project.urls]
+Homepage = "https://github.com/premanterminal/qaforce"
+Repository = "https://github.com/premanterminal/qaforce"
+Issues = "https://github.com/premanterminal/qaforce/issues"
+Changelog = "https://github.com/premanterminal/qaforce/blob/main/CHANGELOG.md"
+
+[project.scripts]
+qaforce = "qaforce.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
